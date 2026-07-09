@@ -11,7 +11,7 @@ export default function SingleLaunches() {
 
   useEffect(() => {
     const fetchSingleLaunch = async () => {
-      const res = await fetch(`https://api.spacexdata.com/v4/launches/${id}`)
+      const res = await fetch(`https://api.spacexdata.com/v5/launches/${id}`)
       const data = await res.json()
       setSingleLaunch(data)
     }

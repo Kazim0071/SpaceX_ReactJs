@@ -9,7 +9,7 @@ export default function Launches() {
 
   useEffect(() => {
     const fetchLaunches = async () => {
-      const res = await fetch(`https://api.spacexdata.com/v4/launches`)
+      const res = await fetch(`https://api.spacexdata.com/v5/launches`)
       const data = await res.json()
       setLaunches(data)
     }
