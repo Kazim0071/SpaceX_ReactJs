@@ -1,19 +1,19 @@
-import { useState, useEffect } from "react"
-import { Link } from "react-router-dom"
-import LoadingState from "../components/LoadingState"
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import LoadingState from "../components/LoadingState";
 
 export default function Crew() {
-  const [crew, setCrew] = useState(null)
+  const [crew, setCrew] = useState(null);
 
   useEffect(() => {
     const fetchCrew = async () => {
-      const res = await fetch(`https://api.spacexdata.com/v4/crew`)
-      const data = await res.json()
-      setCrew(data)
-    }
+      const res = await fetch(`https://api.spacexdata.com/v4/crew`);
+      const data = await res.json();
+      setCrew(data);
+    };
 
-    fetchCrew()
-  }, [])
+    fetchCrew();
+  }, []);
 
   return (
     <>
@@ -22,8 +22,7 @@ export default function Crew() {
       ) : (
         <section className="pages-showcase">
           <div className="overlay py-20 lg:pt-32">
-            <h1 className="heading">Crew</h1>
-
+            <h1 className="heading">Crew</h1>``
             <div className="max-width grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {crew.map(({ name, image, id }) => (
                 <Link to={`/crew/${id}`} key={id}>
@@ -45,5 +44,5 @@ export default function Crew() {
         </section>
       )}
     </>
-  )
+  );
 }

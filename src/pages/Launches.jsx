@@ -1,21 +1,19 @@
-import { useState, useEffect } from "react"
-import LoadingState from "../components/LoadingState"
-import { Link } from "react-router-dom"
-
-// Get a placeholder image
+import { useState, useEffect } from "react";
+import LoadingState from "../components/LoadingState";
+import { Link } from "react-router-dom";
 
 export default function Launches() {
-  const [launches, setLaunches] = useState(null)
+  const [launches, setLaunches] = useState(null);
 
   useEffect(() => {
     const fetchLaunches = async () => {
-      const res = await fetch(`https://api.spacexdata.com/v5/launches`)
-      const data = await res.json()
-      setLaunches(data)
-    }
+      const res = await fetch(`https://api.spacexdata.com/v5/launches`);
+      const data = await res.json();
+      setLaunches(data);
+    };
 
-    fetchLaunches()
-  }, [])
+    fetchLaunches();
+  }, []);
 
   return (
     <>
@@ -38,7 +36,7 @@ export default function Launches() {
                     {details ? (
                       <p className="text-white opacity-75 text-sm">{`${details.substring(
                         0,
-                        50
+                        50,
                       )}...`}</p>
                     ) : (
                       <p></p>
@@ -51,5 +49,5 @@ export default function Launches() {
         </section>
       )}
     </>
-  )
+  );
 }
