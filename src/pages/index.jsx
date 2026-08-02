@@ -1,45 +1,22 @@
-import Homepage from "./Homepage"
-import Capsules from "./Capsules"
-import Cores from "./Cores"
-import Crew from "./Crew"
-import SingleCrew from "./SingleCrew"
-import Dragons from "./Dragons"
-import SingleDragon from "./SingleDragon"
-import Landpads from "./Landpads"
-import SingleLandpad from "./SingleLandpad"
-import Roadster from "./Roadster"
-import Error from "./Error"
-import Launches from "./Launches"
-import SingleLaunches from "./SingleLaunches"
-import Launchpads from "./Launchpads"
-import SingleLaunchpad from "./SingleLaunchpad"
-import Payloads from "./Payloads"
-import Rockets from "./Rockets"
-import SingleRocket from "./SingleRocket"
-import Ships from "./Ships"
-import SingleShip from "./SingleShip"
-import Starlink from "./Starlink"
+export { default as Homepage } from "./Homepage"
+export { default as Capsules } from "./Capsules"
+export { default as Cores } from "./Cores"
+export { default as Crew } from "./Crew"
+export { default as SingleCrew } from "./SingleCrew"
+export { default as Dragons } from "./Dragons"
+export { default as SingleDragon } from "./SingleDragon"
+export { default as Landpads } from "./Landpads"
+export { default as SingleLandpad } from "./SingleLandpad"
+export { default as Roadster } from "./Roadster"
+export { default as Error } from "./Error"
+export { default as Launches } from "./Launches"
+export { default as SingleLaunches } from "./SingleLaunches"
+export { default as Launchpads } from "./Launchpads"
+export { default as SingleLaunchpad } from "./SingleLaunchpad"
+export { default as Payloads } from "./Payloads"
+export { default as Rockets } from "./Rockets"
+export { default as SingleRocket } from "./SingleRocket"
+export { default as Ships } from "./Ships"
+export { default as SingleShip } from "./SingleShip"
+export { default as Starlink } from "./Starlink"
 
-export {
-  Homepage,
-  Capsules,
-  Cores,
-  Crew,
-  SingleCrew,
-  Dragons,
-  SingleDragon,
-  Landpads,
-  SingleLandpad,
-  Roadster,
-  Error,
-  Launches,
-  SingleLaunches,
-  Launchpads,
-  SingleLaunchpad,
-  Payloads,
-  Rockets,
-  SingleRocket,
-  Ships,
-  SingleShip,
-  Starlink,
-}

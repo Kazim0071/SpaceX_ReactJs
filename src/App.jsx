@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-// import CheckOnlineStatus from "./components/CheckOnlineStatus"
 import Header from "./components/Header"
+import Footer from "./components/Footer"
 import {
   Homepage,
   Capsules,
@@ -25,37 +25,42 @@ import {
   Starlink,
 } from "./pages"
 
+const routes = [
+  { path: "/", element: <Homepage /> },
+  { path: "/capsules", element: <Capsules /> },
+  { path: "/cores", element: <Cores /> },
+  { path: "/crew", element: <Crew /> },
+  { path: "/crew/:id", element: <SingleCrew /> },
+  { path: "/dragons", element: <Dragons /> },
+  { path: "/dragons/:id", element: <SingleDragon /> },
+  { path: "/landpads", element: <Landpads /> },
+  { path: "/landpads/:id", element: <SingleLandpad /> },
+  { path: "/launches", element: <Launches /> },
+  { path: "/launches/:id", element: <SingleLaunches /> },
+  { path: "/launchpads", element: <Launchpads /> },
+  { path: "/launchpads/:id", element: <SingleLaunchpad /> },
+  { path: "/payloads", element: <Payloads /> },
+  { path: "/roadster", element: <Roadster /> },
+  { path: "/rockets", element: <Rockets /> },
+  { path: "/rockets/:id", element: <SingleRocket /> },
+  { path: "/ships", element: <Ships /> },
+  { path: "/ships/:id", element: <SingleShip /> },
+  { path: "/starlink", element: <Starlink /> },
+  { path: "*", element: <Error /> },
+]
+
 export default function App() {
   return (
-    <>
-      {/* <CheckOnlineStatus /> */}
-      <BrowserRouter>
-        <Header />
-        <Routes>
-          <Route path="/" element={<Homepage />}></Route>
-          <Route path="/capsules" element={<Capsules />}></Route>
-          <Route path="/cores" element={<Cores />}></Route>
-          <Route path="/crew" element={<Crew />}></Route>
-          <Route path="/crew/:id" element={<SingleCrew />}></Route>
-          <Route path="/dragons" element={<Dragons />}></Route>
-          <Route path="/dragons/:id" element={<SingleDragon />}></Route>
-          <Route path="/landpads" element={<Landpads />}></Route>
-          <Route path="/landpads/:id" element={<SingleLandpad />}></Route>
-          <Route path="/launches" element={<Launches />}></Route>
-          <Route path="/launches/:id" element={<SingleLaunches />}></Route>
-          <Route path="/launchpads" element={<Launchpads />}></Route>
-          <Route path="/launchpads/:id" element={<SingleLaunchpad />}></Route>
-          <Route path="/payloads" element={<Payloads />}></Route>
-          <Route path="/roadster" element={<Roadster />}></Route>
-          <Route path="/rockets" element={<Rockets />}></Route>
-          <Route path="/rockets/:id" element={<SingleRocket />}></Route>
-          <Route path="/ships" element={<Ships />}></Route>
-          <Route path="/ships/:id" element={<SingleShip />}></Route>
-          <Route path="/starlink" element={<Starlink />}></Route>
-          {/* Reroute error links back to the homepage */}
-          <Route path="*" element={<Error />}></Route>
-        </Routes>
-      </BrowserRouter>
-    </>
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        {routes.map(({ path, element }) => (
+          <Route key={path} path={path} element={element} />
+        ))}
+      </Routes>
+      <Footer />
+    </BrowserRouter>
   )
 }
+
+
